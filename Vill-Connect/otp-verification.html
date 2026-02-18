@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>V-Connect | OTP Verification</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="ui/css/base.css">
+  <link rel="stylesheet" href="ui/css/govt-theme.css">
+  <link rel="stylesheet" href="ui/css/layout.css">
+  <link rel="stylesheet" href="ui/css/responsive.css">
+</head>
+
+<body>
+
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- rest of your page -->
+
+<!-- TOP BAR -->
+<div class="gov-topbar">
+  <span>Government of Telangana</span>
+  <span>OTP Verification</span>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <img src="V-Connect.jpeg" alt="V-Connect Logo">
+  <div>
+    <h1>V-Connect</h1>
+    <p>Secure Account Verification</p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="login-box" style="margin:auto; max-width:420px; text-align:center;">
+    <h2>Verify OTP</h2>
+
+    <p style="font-size:14px; color:#64748b;">
+      Enter the <strong>6-digit OTP</strong> sent to your registered
+      mobile number or email.
+    </p>
+
+    <form onsubmit="return verifyOTP()">
+
+      <input
+        type="text"
+        id="otp"
+        placeholder="Enter 6-digit OTP"
+        maxlength="6"
+        required
+      >
+
+      <button type="submit">Verify OTP</button>
+    </form>
+
+    <p style="margin-top:14px; font-size:14px;">
+      Didn’t receive OTP?
+      <a href="#" onclick="resendOTP()">Resend</a>
+    </p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="gov-footer">
+  <p>© 2026 V-Connect | Government of Telangana</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+  function verifyOTP() {
+    const otp = document.getElementById("otp").value.trim();
+
+    if (!/^[0-9]{6}$/.test(otp)) {
+      alert("Please enter a valid 6-digit OTP");
+      return false;
+    }
+
+    // Demo OTP validation
+    if (otp === "123456") {
+      alert("OTP verified successfully!");
+
+      // Redirect to reset password page (or login for demo)
+      window.location.href = "reset-password.html";
+    } else {
+      alert("Invalid OTP. Please try again.");
+    }
+
+    return false;
+  }
+
+  function resendOTP() {
+    alert("A new OTP has been sent to your registered contact.");
+  }
+</script>
+
+</body>
+</html>

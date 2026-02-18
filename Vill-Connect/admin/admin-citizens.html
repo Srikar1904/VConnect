@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin | Citizens</title>
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+<div class="admin-header">
+  <img src="V-Connect.jpeg" height="50">
+  <h2>Registered Citizens</h2>
+</div>
+
+<div class="admin-container">
+  <table class="admin-table" id="citizensTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Mobile</th>
+        <th>Village</th>
+        <th>Mandal</th>
+        <th>District</th>
+        <th>Total Complaints</th>
+        <th>Registered On</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<script>
+fetch("http://localhost:5000/api/admin/citizens")
+.then(res => res.json())
+.then(data => {
+
+  const tbody = document.querySelector("#citizensTable tbody");
+
+  if(data.length === 0){
+    tbody.innerHTML = "<tr><td colspan='7'>No citizens found</td></tr>";
+    return;
+  }
+
+  data.forEach(user => {
+
+    tbody.innerHTML += `
+      <tr>
+        <td>${user.full_name || '-'}</td>
+        <td>${user.mobile}</td>
+        <td>${user.village || '-'}</td>
+        <td>${user.mandal || '-'}</td>
+        <td>${user.district || '-'}</td>
+        <td>
+          <span class="badge">${user.complaint_count}</span>
+        </td>
+        <td>${new Date(user.created_at).toLocaleDateString()}</td>
+      </tr>
+    `;
+  });
+});
+</script>
+
+</body>
+</html>

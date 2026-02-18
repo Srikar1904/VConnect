@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V-Connect | Notifications</title>
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/govt-theme.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="gov-topbar">
+  <span>Government of Andhra Pradesh</span>
+  <span>Citizen Notifications</span>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <img src="V-Connect.jpeg" alt="Logo">
+  <div>
+    <h1>V-Connect</h1>
+    <p>Updates & Alerts</p>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="my-complaints.html">My Complaints</a>
+  <a href="profile.html">Profile</a>
+  <a href="../../login.html">Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="dashboard">
+  <h2 class="section-title">Recent Notifications</h2>
+  <div class="notification-list" id="notificationList"></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="gov-footer">
+  <p>© 2026 V-Connect | Government of Telangana</p>
+</footer>
+
+<script>
+if (localStorage.getItem("isLoggedIn") !== "true") {
+  window.location.href = "../../login.html";
+}
+
+const userMobile = localStorage.getItem("userMobile");
+
+function loadNotifications() {
+
+  fetch("http://localhost:5000/api/complaints/all")
+    .then(res => res.json())
+    .then(data => {
+
+      const container = document.getElementById("notificationList");
+      container.innerHTML = "";
+
+      const myComplaints = data.filter(c => c.user_mobile === userMobile);
+
+      if(myComplaints.length === 0){
+        container.innerHTML = "<p>No notifications available.</p>";
+        return;
+      }
+
+      myComplaints.forEach(c => {
+
+        let message = "";
+        let icon = "";
+
+        if(c.status === "Pending"){
+          icon = "⏳";
+          message = `Your complaint ${c.complaint_id} is still pending.`;
+        }
+        else if(c.status === "In Progress"){
+          icon = "🛠";
+          message = `Work has started for complaint ${c.complaint_id}.`;
+        }
+        else if(c.status === "Resolved"){
+          icon = "✅";
+          message = `Your complaint ${c.complaint_id} has been resolved successfully.`;
+        }
+
+        container.innerHTML += `
+          <div class="notification-card"
+            onclick="openDetails('${c.complaint_id}')">
+            <h3>${icon} ${c.status}</h3>
+            <p>${message}</p>
+            <span class="time">
+              ${new Date(c.created_at).toLocaleString()}
+            </span>
+          </div>
+        `;
+      });
+
+    })
+    .catch(err => {
+      console.error("Notification fetch error:", err);
+    });
+}
+
+function openDetails(id){
+  window.location.href = "complaint-details.html?id=" + id;
+}
+
+loadNotifications();
+
+// Auto refresh every 30 seconds
+setInterval(loadNotifications, 30000);
+
+</script>
+
+</body>
+</html>

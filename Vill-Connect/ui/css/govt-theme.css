@@ -1,0 +1,178 @@
+:root {
+  --primary: #4f46e5;      /* Indigo */
+  --secondary: #06b6d4;    /* Cyan */
+  --accent: #22c55e;      /* Green */
+  --bg-light: #f8fafc;    /* Soft background */
+  --text-dark: #1e293b;
+  --card-bg: #ffffff;
+}
+
+/* ========== GLOBAL ========== */
+body {
+  background: var(--bg-light);
+  color: var(--text-dark);
+}
+
+/* ========== TOP BAR ========== */
+.gov-topbar {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 8px 14px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ========== HEADER ========== */
+.header {
+  background: var(--card-bg);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  border-radius: 0 0 16px 16px;
+}
+
+.header img {
+  height: 52px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.header p {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  margin: 12px auto;
+  max-width: 1100px;
+  background: var(--card-bg);
+  padding: 10px 16px;
+  border-radius: 14px;
+  display: flex;
+  gap: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+}
+
+.navbar a {
+  color: var(--text-dark);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.navbar a:hover {
+  color: var(--primary);
+}
+
+/* ========== NOTICE ========== */
+.notice {
+  max-width: 1100px;
+  margin: 10px auto;
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+/* ========== CARDS ========== */
+.info-box,
+.login-box,
+.stat-card,
+.action-card,
+.notification-card,
+.complaint-card,
+.finance-box {
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+}
+
+/* ========== BUTTONS ========== */
+button {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* ========== INPUTS ========== */
+input, textarea, select {
+  border-radius: 12px;
+  border: 1px solid #cbd5f5;
+  padding: 10px;
+  font-size: 14px;
+}
+
+/* ========== STATUS TAGS ========== */
+.status.pending {
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+.status.resolved {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.status.inprogress {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+/* ========== FOOTER ========== */
+.gov-footer {
+  margin-top: 40px;
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+.scheme-card {
+  background: #ffffff;
+  padding: 20px;
+  margin: 20px 0;
+  border-left: 6px solid #003366;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+}
+
+.scheme-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.scheme-card h3 {
+  color: #003366;
+  margin-bottom: 10px;
+}
+
+.scheme-card a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #800000;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.scheme-card a:hover {
+  text-decoration: underline;
+}

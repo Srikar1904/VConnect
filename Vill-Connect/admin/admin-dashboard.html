@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard | V-Connect</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+<!-- HEADER -->
+<div class="header" style="display:flex;align-items:center;padding:15px 40px;background:#1a237e;color:white;">
+  
+  <img src="V-Connect.jpeg" 
+       alt="V-Connect Logo"
+       style="width:60px;height:60px;margin-right:15px;border-radius:8px;">
+
+  <div>
+    <h2 style="margin:0;">V-Connect</h2>
+    <p style="margin:0;font-size:14px;">Village Complaint Management System</p>
+  </div>
+
+</div>
+
+<script>
+if(localStorage.getItem("adminLoggedIn") !== "true"){
+  window.location.href = "admin-login.html";
+}
+</script>
+
+<div class="admin-container">
+  <h2 class="admin-title">Admin Dashboard</h2>
+
+  <div class="dashboard-grid">
+
+    <div class="stat-box">
+      <h4>Total Complaints</h4>
+      <h3 id="totalCount">0</h3>
+    </div>
+
+    <div class="stat-box">
+      <h4>Pending</h4>
+      <h3 id="pendingCount">0</h3>
+    </div>
+
+    <div class="stat-box">
+      <h4>Resolved</h4>
+      <h3 id="resolvedCount">0</h3>
+    </div>
+
+  </div>
+
+  <br>
+
+  <div style="text-align:center">
+    <a href="admin-all-complaints.html">
+      <button class="admin-btn">View All Complaints</button>
+    </a>
+  </div>
+
+</div>
+
+<script>
+fetch("http://localhost:5000/api/admin/complaints")
+.then(res => res.json())
+.then(data => {
+  document.getElementById("totalCount").innerText = data.length;
+  document.getElementById("pendingCount").innerText =
+    data.filter(c => c.status === "Pending").length;
+  document.getElementById("resolvedCount").innerText =
+    data.filter(c => c.status === "Resolved").length;
+});
+</script>
+
+</body>
+</html>

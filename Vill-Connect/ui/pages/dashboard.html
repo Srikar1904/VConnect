@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>V-Connect | Citizen Dashboard</title>
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/govt-theme.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script>
+  if (localStorage.getItem("isLoggedIn") !== "true") {
+    window.location.href = "../../login.html";
+  }
+</script>
+
+</head>
+
+<body>
+<div class="toast-container" id="toastContainer"></div>
+<!-- TOP BAR -->
+<div class="gov-topbar">
+  <span>Government of Telangana</span>
+  <span>Citizen Dashboard</span>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <img src="V-Connect.jpeg" alt="Logo">
+  <div>
+    <h1>V-Connect</h1>
+    <p>Smart Village Grievance System</p>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <a href="report-problem.html">Report Problem</a>
+  <a href="my-complaints.html">My Complaints</a>
+  <a href="profile.html">Profile</a>
+  <a href="#" onclick="logout()">Logout</a>
+
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div class="dashboard">
+
+  <!-- WELCOME -->
+  <h2 id="welcomeText">Welcome 👋</h2>
+
+
+  <!-- STATS -->
+  <div class="stats-grid">
+
+  <div class="stat-card">
+    <h3>Total</h3>
+    <p id="totalCount">0</p>
+  </div>
+
+  <div class="stat-card pending">
+    <h3>Pending</h3>
+    <p id="pendingCount">0</p>
+  </div>
+
+  <div class="stat-card progress">
+    <h3>In Progress</h3>
+    <p id="progressCount">0</p>
+  </div>
+
+  <div class="stat-card resolved">
+    <h3>Resolved</h3>
+    <p id="resolvedCount">0</p>
+  </div>
+
+</div>
+
+
+  <!-- QUICK ACTIONS -->
+  <h3 class="section-title">Quick Actions</h3>
+
+  <div class="action-grid">
+    <a href="report-problem.html" class="action-card">📸 Report New Problem</a>
+    <a href="my-complaints.html" class="action-card">📋 View My Complaints</a>
+    <a href="schemes.html" class="action-card">📜 Govt Schemes</a>
+    <a href="profile.html" class="action-card">👤 Update Profile</a>
+  </div>
+
+</div>
+<script>
+  const mobile = localStorage.getItem("userMobile");
+  if (mobile) {
+    document.getElementById("welcomeText").innerText =
+      "Welcome, Citizen (" + mobile + ")";
+  }
+</script>
+<script>
+  function logout() {
+    localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("userMobile");
+    window.location.href = "../../login.html";
+  }
+</script>
+<script>
+  if (localStorage.getItem("isLoggedIn") !== "true") {
+    window.location.href = "../../login.html";
+  }
+</script>
+<script>
+const mobile = localStorage.getItem("userMobile");
+
+fetch("http://localhost:5000/api/dashboard/stats/" + mobile)
+.then(res => res.json())
+.then(data => {
+
+  document.getElementById("totalCount").innerText = data.total || 0;
+  document.getElementById("pendingCount").innerText = data.pending || 0;
+  document.getElementById("progressCount").innerText = data.progress || 0;
+  document.getElementById("resolvedCount").innerText = data.resolved || 0;
+
+});
+</script>
+
+</body>
+</html>

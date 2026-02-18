@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>V-Connect | Citizen Login</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="ui/css/base.css">
+  <link rel="stylesheet" href="ui/css/govt-theme.css">
+  <link rel="stylesheet" href="ui/css/layout.css">
+  <link rel="stylesheet" href="ui/css/responsive.css">
+</head>
+
+<body>
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ================= GOVT TOP BAR ================= -->
+<div class="gov-topbar">
+  <span>Government of Telangana</span>
+  <span>Official Citizen Grievance Portal</span>
+</div>
+
+<!-- ================= HEADER ================= -->
+  <div class="header">
+  <img src="V-Connect.jpeg" class="main-logo">
+
+  <div>
+    <h1>V-Connect</h1>
+    <p>Citizen Services Portal</p>
+  </div>
+
+  <!-- Telangana + Rising Telangana -->
+  <img src="../assets/images/gov-logos.png" class="gov-logos">
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<div class="navbar">
+  <!-- Center links -->
+  <div class="nav-center">
+    <a href="about.html">About</a>
+    <a href="how-it-works.html">How It Works</a>
+    <a href="help.html">Help</a>
+  </div>
+
+  <!-- Right profile -->
+  <div class="nav-right">
+    <a href="ui/pages/profile.html" class="profile-btn">👤 Profile</a>
+  </div>
+</div>
+
+
+<!-- ================= NOTICE ================= -->
+<div class="notice">
+  ⚠ Citizens are requested not to share their OTP or password with anyone.
+</div>
+
+<!-- ================= MAIN LOGIN AREA ================= -->
+<div class="main">
+
+  <!-- INFO PANEL -->
+  <div class="info-box">
+    <h2>Why V-Connect?</h2>
+    <p>
+      V-Connect allows citizens to report real-time problems in their streets
+      by uploading images. These issues are reviewed by village authorities
+      and resolved transparently with proper fund tracking.
+    </p>
+
+    <h3>What You Can Do</h3>
+    <ul>
+      <li>📸 Upload problem image</li>
+      <li>📍 Report local issues</li>
+      <li>📊 Track complaint status</li>
+      <li>💰 View fund usage details</li>
+    </ul>
+  </div>
+
+  <!-- LOGIN BOX -->
+  <div class="login-box">
+  <h2>Citizen Login</h2>
+
+  <form onsubmit="return loginUser()">
+
+    <label>Mobile Number</label>
+    <input type="text" id="mobile" placeholder="Enter registered mobile number" required>
+
+    <label>Password</label>
+<div class="password-field">
+  <input type="password" id="password" placeholder="Enter password" required>
+  <span class="toggle-password" onclick="togglePassword('password', this)">👁️</span>
+</div>
+
+    <button type="submit">Login</button>
+
+  </form>
+
+  <p class="login-links">
+    <a href="forgot-password.html">Forgot Password?</a><br><br>
+    New user? <a href="register.html">Register here</a>
+  </p>
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="gov-footer">
+  <p>© 2026 V-Connect | Government of Telangana</p>
+  <p>Helpdesk: 1800-XXX-XXXX | support@vconnect.gov.in</p>
+  <p>Last Updated: January 2026</p>
+</footer>
+<script>
+  function loginUser() {
+    const mobile = document.getElementById("mobile").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+      showToast("❌ Enter a valid 10-digit mobile number", "error");
+      return false;
+    }
+
+    if (password.length < 4) {
+      showToast("⚠️ Password must be at least 4 characters", "warning");
+      return false;
+    }
+
+    // Save session
+    localStorage.setItem("isLoggedIn", "true");
+    localStorage.setItem("userMobile", mobile);
+
+    showToast("✅ Login successful! Redirecting...", "success");
+
+    setTimeout(() => {
+      window.location.href = "ui/pages/dashboard.html";
+    }, 1200);
+
+    return false;
+  }
+</script>
+
+<script>
+  function showToast(message, type = "success") {
+    const container = document.getElementById("toastContainer");
+
+    const toast = document.createElement("div");
+    toast.className = `toast ${type}`;
+    toast.innerHTML = message;
+
+    container.appendChild(toast);
+
+    // Auto remove
+    setTimeout(() => {
+      toast.style.animation = "slideOut 0.4s ease forwards";
+      setTimeout(() => toast.remove(), 400);
+    }, 3000);
+  }
+</script>
+</body>
+</html>

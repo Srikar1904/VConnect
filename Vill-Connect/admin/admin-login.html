@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Login | V-Connect</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+<!-- HEADER -->
+<div class="header" style="display:flex;align-items:center;padding:15px 40px;background:#1a237e;color:white;">
+  
+  <img src="V-Connect.jpeg" 
+       alt="V-Connect Logo"
+       style="width:60px;height:60px;margin-right:15px;border-radius:8px;">
+
+  <div>
+    <h2 style="margin:0;">V-Connect</h2>
+    <p style="margin:0;font-size:14px;">Village Complaint Management System</p>
+  </div>
+
+</div>
+
+<div class="admin-container">
+  <div class="admin-card" style="max-width:400px;margin:auto;">
+    <h2 class="admin-title">Admin Login</h2>
+
+    <input type="text" id="username" placeholder="Username" style="width:100%;padding:10px;margin-bottom:15px;">
+    <input type="password" id="password" placeholder="Password" style="width:100%;padding:10px;margin-bottom:15px;">
+
+    <button class="admin-btn" onclick="login()">Login</button>
+  </div>
+</div>
+
+<script>
+function login(){
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+
+  if(user === "admin" && pass === "admin123"){
+    localStorage.setItem("adminLoggedIn","true");
+    window.location.href = "admin-dashboard.html";
+  } else {
+    alert("Invalid Credentials");
+  }
+}
+</script>
+
+</body>
+</html>

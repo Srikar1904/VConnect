@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>V-Connect | Report a Problem</title>
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/govt-theme.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- TOP BAR -->
+<div class="gov-topbar">
+  <span>Government of Telangana</span>
+  <span>Report Local Problem</span>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <img src="V-Connect.jpeg" alt="Logo">
+  <div>
+    <h1>V-Connect</h1>
+    <p>Report Village Problems with Transparency</p>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="my-complaints.html">My Complaints</a>
+  <a href="profile.html">Profile</a>
+  <a href="../../login.html" onclick="logout()">Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- INSTRUCTIONS -->
+  <div class="info-box">
+    <h2>Instructions</h2>
+    <ul>
+      <li>📸 Upload a clear image of the problem</li>
+      <li>📍 Enter exact street or landmark</li>
+      <li>📅 Date & time are auto recorded</li>
+      <li>🔔 You will be notified after submission</li>
+    </ul>
+  </div>
+
+  <!-- REPORT FORM -->
+  <div class="login-box">
+    <h2>Report a Problem</h2>
+
+    <label>Problem Image</label>
+    <input type="file" id="problemImage" accept="image/*">
+
+    <div id="imagePreview" style="display:none; margin-bottom:12px;">
+      <img id="previewImg" style="width:100%; border-radius:14px;">
+    </div>
+
+    <label>Problem Type</label>
+    <select id="problemType">
+      <option value="">-- Select Problem Type --</option>
+      <option>Road Damage</option>
+      <option>Drainage Issue</option>
+      <option>Garbage Problem</option>
+      <option>Street Light Not Working</option>
+      <option>Water Supply Issue</option>
+      <option>Other</option>
+    </select>
+
+    <label>Location / Landmark</label>
+    <input type="text" id="location" placeholder="Street name or landmark">
+
+    <label>Date & Time</label>
+    <input type="text" id="dateTime" readonly>
+
+    <label>Problem Description</label>
+    <textarea id="description" rows="4"
+      placeholder="Describe the issue briefly"></textarea>
+
+    <button type="button" id="submitBtn">Submit Complaint</button>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="gov-footer">
+  <p>© 2026 V-Connect | Government of Telangana</p>
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+/* AUTH CHECK */
+if (localStorage.getItem("isLoggedIn") !== "true") {
+  window.location.href = "../../login.html";
+}
+
+/* AUTO DATE & TIME */
+document.getElementById("dateTime").value =
+  new Date().toLocaleDateString() + " " + new Date().toLocaleTimeString();
+
+/* IMAGE PREVIEW */
+document.getElementById("problemImage").addEventListener("change", function (e) {
+  const img = document.getElementById("previewImg");
+  img.src = URL.createObjectURL(e.target.files[0]);
+  document.getElementById("imagePreview").style.display = "block";
+});
+
+/* LOGOUT */
+function logout() {
+  localStorage.clear();
+}
+
+/* SUBMIT HANDLER */
+document.getElementById("submitBtn").addEventListener("click", submitComplaint);
+
+function submitComplaint() {
+  console.log("✅ Submit clicked");
+
+  const type = document.getElementById("problemType").value;
+  const location = document.getElementById("location").value.trim();
+  const desc = document.getElementById("description").value.trim();
+  const imageInput = document.getElementById("problemImage");
+
+  if (!type || !location || !desc || imageInput.files.length === 0) {
+    alert("Please fill all fields and upload image");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function () {
+
+    const payload = {
+      complaint_id: "VC-" + Date.now(),
+      user_mobile: localStorage.getItem("userMobile") || "9999999999",
+      type,
+      location,
+      description: desc,
+      image: reader.result
+    };
+
+    console.log("📤 Sending:", payload);
+
+    fetch("http://localhost:5000/api/complaints/add", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+      console.log("✅ Backend response:", data);
+      alert("Complaint submitted successfully");
+      window.location.href = "my-complaints.html";
+    })
+    .catch(err => {
+      console.error("❌ Error:", err);
+      alert("Server error");
+    });
+  };
+
+  reader.readAsDataURL(imageInput.files[0]);
+}
+</script>
+
+</body>
+</html>

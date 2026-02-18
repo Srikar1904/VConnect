@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V-Connect | My Complaints</title>
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/govt-theme.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div class="gov-topbar">
+  <span>Government of Telangana</span>
+  <span>My Complaints</span>
+</div>
+
+<div class="header">
+  <img src="V-Connect.jpeg" alt="Logo">
+  <div>
+    <h1>V-Connect</h1>
+    <p>Track Your Reported Problems</p>
+  </div>
+</div>
+
+<div class="navbar">
+  <a href="dashboard.html">Dashboard</a>
+  <a href="report-problem.html">Report Problem</a>
+  <a href="profile.html">Profile</a>
+  <a href="../../login.html">Logout</a>
+</div>
+
+<div class="dashboard">
+  <h2 class="section-title">My Submitted Complaints</h2>
+
+  <!-- EMPTY CONTAINER -->
+  <div class="complaint-list" id="complaintList"></div>
+</div>
+
+<footer class="gov-footer">
+  <p>© 2026 V-Connect | Government of Telangana</p>
+</footer>
+
+<script>
+if (localStorage.getItem("isLoggedIn") !== "true") {
+  window.location.href = "../../login.html";
+}
+
+fetch("http://localhost:5000/api/complaints/all")
+  .then(res => res.json())
+  .then(data => {
+    const user = localStorage.getItem("userMobile");
+    const list = document.getElementById("complaintList");
+
+   const myComplaints = data.filter(c => String(c.user_mobile) === String(user));
+
+
+    if (myComplaints.length === 0) {
+      list.innerHTML = "<p>No complaints found.</p>";
+      return;
+    }
+
+    list.innerHTML = ""; // clear container
+
+    myComplaints.forEach(c => {
+      list.innerHTML += `
+        <div class="complaint-card">
+          <img src="${c.image}">
+          <div class="complaint-info">
+            <h3>${c.type}</h3>
+            <p><strong>Location:</strong> ${c.location}</p>
+            <span class="status ${c.status.toLowerCase()}">${c.status}</span>
+            <p><small>${new Date(c.created_at).toLocaleString()}</small></p>
+          </div>
+        </div>
+      `;
+    });
+  })
+  .catch(err => {
+    console.error("Fetch error:", err);
+  });
+</script>
+
+</body>
+</html>
